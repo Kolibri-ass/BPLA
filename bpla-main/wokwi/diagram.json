@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "author": "Бобоев А.С.",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 190,
+      "left": 201.6,
+      "attrs": { "horn_color": "white" }
+    },
+    { "type": "wokwi-ultrasonic", "id": "ultrasonic1", "top": -100, "left": 150, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -60, "left": 300, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 33.6,
+      "left": 258.65,
+      "rotate": 270,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 80,
+      "left": 300,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "weight_pot",
+      "top": 80,
+      "left": -150,
+      "attrs": { "label": "ВЕС ГРУЗА" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:13", "servo1:PWM", "orange", [ "h-23.81", "v96", "h220.8" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-201.6", "v-47.9" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h-211.2", "v-86.4" ] ],
+    [ "esp:5", "ultrasonic1:TRIG", "green", [] ],
+    [ "esp:18", "ultrasonic1:ECHO", "blue", [] ],
+    [ "ultrasonic1:VCC", "esp:3V3", "red", [] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [] ],
+    [ "esp:26", "r1:1", "red", [ "h-52.61", "v-182.4", "h259.2", "v135.8" ] ],
+    [ "r1:2", "led1:A", "red", [] ],
+    [ "led1:C", "esp:GND.2", "black", [ "h-151.8", "v46.8" ] ],
+    [ "esp:4", "btn1:1.l", "yellow", [ "h72.04", "v-51" ] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [ "h-146.4", "v-83.2" ] ],
+    [ "esp:34", "weight_pot:SIG", "purple", [ "h-187.01", "v153.6", "h71.4" ] ],
+    [ "weight_pot:VCC", "esp:3V3", "red", [ "v24.3", "h72.2", "v-144" ] ],
+    [ "weight_pot:GND", "esp:GND.1", "black", [ "v62.7", "h73", "v-57.6" ] ]
+  ],
+  "dependencies": {}
+}
